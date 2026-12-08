@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm your email · Burrow &amp; Den</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Burrow & Den home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1F2A44"/><g fill="none" stroke="#FAF6EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 37h36"/><path d="M9 37c2.3-11.5 8.6-17.7 15-17.7s12.7 6.2 15 17.7"/><path d="M18 37v-6a6 6 0 0 1 12 0v6"/></g><circle cx="24" cy="31" r="3.6" fill="#F09A3E"/></svg>
+        <span>Burrow &amp; Den</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="confirm-page" class="page">
+    <div class="wrap">
+      <section id="confirm-box" class="card">
+        <h1 id="confirm-title">One click to finish</h1>
+        <p id="confirm-intro">Confirm your email to join the Burrow &amp; Den waitlist.</p>
+        <button id="confirm-btn" class="btn" type="button">Confirm my email</button>
+        <p id="confirm-status" class="form-status" role="status" aria-live="polite"></p>
+
+        <div id="not-sitter" class="hidden">
+          <p>Do you also work as a pet sitter or dog walker?</p>
+          <button id="show-apply" class="btn btn-small" type="button">Apply to be a founding sitter</button>
+        </div>
+      </section>
+
+      <section id="apply-box" class="card hidden" style="margin-top:24px">
+        <h2>Apply to be a founding sitter</h2>
+        <p id="apply-lead">Free early access in exchange for honest feedback. It takes about two minutes.</p>
+
+        <form id="apply-form" novalidate>
+          <fieldset class="field">
+            <legend>Which services do you offer?</legend>
+            <div class="chips check-group">
+              <label class="chip"><input type="checkbox" name="services" value="walks"><span>Dog walks</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="drop_ins"><span>Drop-in visits</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="overnight_stays"><span>Overnight stays</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="boarding"><span>Boarding at my home</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="other"><span>Other</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="clients_per_month">Roughly how many clients do you see in a month?</label>
+            <select id="clients_per_month" name="clients_per_month">
+              <option value="">Choose…</option>
+              <option value="1-5">1 to 5</option>
+              <option value="6-15">6 to 15</option>
+              <option value="16-30">16 to 30</option>
+              <option value="31+">More than 30</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>What do you use today to run your business?</legend>
+            <div class="chips check-group">
+              <label class="chip"><input type="checkbox" name="platforms" value="rover"><span>Rover</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="wag"><span>Wag</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="time_to_pet"><span>Time To Pet</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="care_com"><span>Care.com</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="notes_texts"><span>Notes, texts or spreadsheets</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="platforms_other">Anything else you use? <span style="font-weight:400">(optional)</span></label>
+            <input id="platforms_other" name="platforms_other" type="text" maxlength="200">
+          </div>
+
+          <fieldset class="field">
+            <legend>Your phone</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="phone_type" value="iphone"><span>iPhone</span></label>
+              <label class="chip"><input type="radio" name="phone_type" value="android"><span>Android</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Can you use it with real clients for at least two weeks?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="will_test" value="yes"><span>Yes</span></label>
+              <label class="chip"><input type="radio" name="will_test" value="no"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Are you OK with a short call about how it’s going?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="ok_interview" value="yes"><span>Yes</span></label>
+              <label class="chip"><input type="radio" name="ok_interview" value="no"><span>I’d rather not</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="notes">Anything you’d like us to know? <span style="font-weight:400">(optional)</span></label>
+            <textarea id="notes" name="notes" maxlength="1000"></textarea>
+          </div>
+
+          <button class="btn" type="submit">Send application</button>
+          <p id="apply-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="brand-small">Burrow &amp; Den</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:hello@burrowandden.app">hello@burrowandden.app</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

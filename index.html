@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burrow &amp; Den · Walks by day. Stays by night.</title>
+  <meta name="description" content="Burrow & Den is the app for pet sitters and dog walkers: a time-away clock for overnight stays, home info for every client, and a request link your clients can use instead of texting.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#FAF6EE">
+  <link rel="canonical" href="https://burrowandden.app/">
+  <meta property="og:title" content="Burrow & Den · Walks by day. Stays by night.">
+  <meta property="og:description" content="The app for pet sitters and dog walkers. Join the waitlist or apply to be a founding sitter.">
+  <meta property="og:url" content="https://burrowandden.app/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js" defer></script>
+  <!-- Analytics (cookie-free). Uncomment once the domain is added in Plausible.
+  <script defer data-domain="burrowandden.app" src="https://plausible.io/js/script.js"></script>
+  <script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+  -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Burrow & Den home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1F2A44"/><g fill="none" stroke="#FAF6EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 37h36"/><path d="M9 37c2.3-11.5 8.6-17.7 15-17.7s12.7 6.2 15 17.7"/><path d="M18 37v-6a6 6 0 0 1 12 0v6"/></g><circle cx="24" cy="31" r="3.6" fill="#F09A3E"/></svg>
+        <span>Burrow &amp; Den</span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#founding">Founding sitters</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-small" href="#join">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For pet sitters and dog walkers</p>
+          <h1><span class="day">Walks by day.</span> <span class="night">Stays by night.</span></h1>
+          <p class="lede">One app for the whole job: a clock that tracks how long the pets have been alone, every client’s home info in one place, and a link clients use to request dates instead of texting you. On iPhone, Android and the web.</p>
+
+          <form id="join" class="card signup" novalidate>
+            <h2 class="form-title">Join the waitlist</h2>
+            <p class="form-note">We’ll email you when the app opens. Sitters can apply for free founding access after confirming.</p>
+
+            <div class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="first_name">First name</label>
+                <input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="120">
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>I’m a…</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="role" value="sitter" checked><span>Sitter or walker</span></label>
+                <label class="chip"><input type="radio" name="role" value="owner"><span>Pet owner</span></label>
+                <label class="chip"><input type="radio" name="role" value="other"><span>Other</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Mostly…</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="services" value="walks"><span>Walks</span></label>
+                <label class="chip"><input type="radio" name="services" value="stays"><span>Stays</span></label>
+                <label class="chip"><input type="radio" name="services" value="both" checked><span>Both</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Honeypot: hidden from people, filled in by bots. -->
+            <div class="hp" aria-hidden="true">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>Email me about the Burrow &amp; Den launch and early access. I can unsubscribe at any time. See the <a href="privacy.html">privacy policy</a>.</span>
+            </label>
+
+            <div id="turnstile" class="turnstile"></div>
+
+            <button class="btn btn-wide" type="submit">Join the waitlist</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <figure class="hero-phone">
+          <!-- Placeholder illustration of the stay screen. Swap for a real screenshot when the app has one. -->
+          <svg viewBox="0 0 300 610" role="img" aria-labelledby="phone-title">
+            <title id="phone-title">The stay screen: Max has been alone 1 hour 50 minutes of a 4 hour limit, back by 5:30, with today's routine underneath</title>
+            <rect x="4" y="4" width="292" height="602" rx="44" fill="#0F1626"/>
+            <clipPath id="scr"><rect x="14" y="14" width="272" height="582" rx="36"/></clipPath>
+            <g clip-path="url(#scr)">
+              <rect x="14" y="14" width="272" height="582" fill="#FAF6EE"/>
+              <path d="M14 14h272v300a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20Z" fill="#1F2A44"/>
+              <rect x="110" y="24" width="80" height="22" rx="11" fill="#0F1626"/>
+              <text x="34" y="40" class="ph-status">9:41</text>
+              <text x="150" y="74" text-anchor="middle" class="ph-meta">Night 2 of 4 · Dec 7–10</text>
+              <circle cx="58" cy="114" r="24" fill="#34405E"/>
+              <g transform="translate(45 101) scale(1.08)" fill="none" stroke="#F09A3E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10c0-3 2-5 4-5l2 2h2l2-2c2 0 4 2 4 5v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path d="M11 15.5h2"/></g>
+              <text x="94" y="112" class="ph-name">Max</text>
+              <text x="94" y="131" class="ph-meta">Golden retriever · The Parkers</text>
+              <circle cx="80" cy="200" r="42" fill="none" stroke="#34405E" stroke-width="9"/>
+              <circle cx="80" cy="200" r="42" fill="none" stroke="#F09A3E" stroke-width="9" stroke-linecap="round" stroke-dasharray="121 264" transform="rotate(-90 80 200)"/>
+              <text x="80" y="200" text-anchor="middle" class="ph-clock">1h 50m</text>
+              <text x="80" y="217" text-anchor="middle" class="ph-meta">of 4h</text>
+              <text x="140" y="180" class="ph-label">ALONE SINCE 1:30</text>
+              <text x="140" y="205" class="ph-big">Back by 5:30</text>
+              <text x="140" y="224" class="ph-meta">Then dinner at 6:00</text>
+              <rect x="34" y="262" width="232" height="44" rx="11" fill="#F09A3E"/>
+              <text x="150" y="289" text-anchor="middle" class="ph-button">I’m back with Max</text>
+              <text x="34" y="366" class="ph-h2">Today’s routine</text>
+              <text x="266" y="366" text-anchor="end" class="ph-time">3 of 5 done</text>
+              <rect x="34" y="380" width="232" height="196" rx="14" fill="#FFFFFF"/>
+              <g>
+                <rect x="46" y="394" width="16" height="16" rx="4" fill="#1F2A44"/><path d="M50 402l3 3 5-6" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="72" y="406" class="ph-row-done">Breakfast · 1 cup</text><text x="254" y="406" text-anchor="end" class="ph-time">7:30</text>
+                <line x1="46" y1="422" x2="254" y2="422" stroke="#F0EADD"/>
+                <rect x="46" y="432" width="16" height="16" rx="4" fill="#1F2A44"/><path d="M50 440l3 3 5-6" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="72" y="444" class="ph-row-done">Apoquel in food</text><text x="254" y="444" text-anchor="end" class="ph-time">7:30</text>
+                <line x1="46" y1="460" x2="254" y2="460" stroke="#F0EADD"/>
+                <rect x="46" y="470" width="16" height="16" rx="4" fill="#1F2A44"/><path d="M50 478l3 3 5-6" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="72" y="482" class="ph-row-done">Morning walk · 30 min</text><text x="254" y="482" text-anchor="end" class="ph-time">8:00</text>
+                <line x1="46" y1="498" x2="254" y2="498" stroke="#F0EADD"/>
+                <rect x="46.75" y="508.75" width="14.5" height="14.5" rx="3.5" fill="none" stroke="#5B6478" stroke-width="1.5"/>
+                <text x="72" y="520" class="ph-row">Dinner · 1 cup</text><text x="254" y="520" text-anchor="end" class="ph-time">6:00</text>
+                <line x1="46" y1="536" x2="254" y2="536" stroke="#F0EADD"/>
+                <rect x="46.75" y="546.75" width="14.5" height="14.5" rx="3.5" fill="none" stroke="#5B6478" stroke-width="1.5"/>
+                <text x="72" y="558" class="ph-row">Evening walk</text><text x="254" y="558" text-anchor="end" class="ph-time">7:00</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption>The stay screen. The clock counts while the pets are alone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. The problem -->
+    <section class="section problem">
+      <div class="wrap">
+        <h2 class="section-title">Right now, the job lives in your head</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Instructions everywhere</h3>
+            <p>Feeding notes in a text thread from March. The alarm code in a binder on the counter. Meds on a sticky note. Every client keeps it somewhere different.</p>
+          </article>
+          <article class="card">
+            <h3>Time away, counted in your head</h3>
+            <p>You popped out at 5:40. Or was it 6? On an overnight stay, how long the pets have been alone is the thing you can’t afford to guess.</p>
+          </article>
+          <article class="card">
+            <h3>Requests lost in personal texts</h3>
+            <p>“Are you free the 14th to the 18th?” lands between the family group chat and your dentist’s reminders, and it’s buried by Thursday.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features -->
+    <section class="section features" id="features">
+      <div class="wrap">
+        <h2 class="section-title">Three things, done properly</h2>
+        <div class="grid-3">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 11v9l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle class="lamp" cx="20" cy="20" r="3"/></svg>
+            </div>
+            <h3>Time-away clock</h3>
+            <p>Tap when you leave, tap when you’re back. The clock shows how long the pets have been alone and when you need to be home, against the limit you agreed with the owner.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M7 19 20 8l13 11v13H7Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 32v-8h8v8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+            </div>
+            <h3>Home info for every client</h3>
+            <p>Feeding, meds, quirks, vet, keys, Wi-Fi, which light switch does what. One page per client, there when you open the visit.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M17 23a6 6 0 0 0 8.5 0l5-5a6 6 0 0 0-8.5-8.5l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M23 17a6 6 0 0 0-8.5 0l-5 5a6 6 0 0 0 8.5 8.5l1.5-1.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>A request link for clients</h3>
+            <p>Each client gets their own link to ask for dates. No account, no app to install. Requests arrive in one list, not in your texts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. For walkers too -->
+    <section class="section walkers">
+      <div class="wrap walkers-grid">
+        <div>
+          <p class="eyebrow">For walkers too</p>
+          <h2 class="section-title">Your whole day, in order</h2>
+          <p>The Today timeline lines up every walk and drop-in with the address, the pets and the notes you need, so you can go from one door to the next without scrolling back through messages.</p>
+        </div>
+        <ol class="timeline" aria-label="Example Today timeline">
+          <li><time>8:00 am</time><div><strong>Walk · Biscuit</strong><span>30 min · lead on the hook by the door</span></div></li>
+          <li><time>11:30 am</time><div><strong>Drop-in · Pepper &amp; Sage</strong><span>Fresh water, litter, 1 sachet each</span></div></li>
+          <li><time>1:00 pm</time><div><strong>Group walk · 3 dogs</strong><span>Olive, Rufus, Tilly · park loop</span></div></li>
+          <li class="is-night"><time>7:00 pm</time><div><strong>Stay · Max</strong><span>Night 2 of 4 · clock limit 4h</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Founding sitters -->
+    <section class="section founding" id="founding">
+      <div class="wrap founding-inner">
+        <div>
+          <p class="eyebrow">Founding sitters</p>
+          <h2 class="section-title">Help shape it. Use it free.</h2>
+          <p>We’re looking for a small group of working sitters and walkers to use Burrow &amp; Den with real clients before it launches. You get free early access; we get honest feedback.</p>
+          <ul class="ticks">
+            <li>Free access during the founding period</li>
+            <li>Use it with your own clients for at least two weeks</li>
+            <li>A short call or two about what works and what doesn’t</li>
+          </ul>
+        </div>
+        <div class="card founding-card">
+          <h3>How to apply</h3>
+          <ol class="steps">
+            <li>Join the waitlist as a sitter or walker.</li>
+            <li>Click the link in your confirmation email.</li>
+            <li>Fill in the two-minute application on the page that opens.</li>
+          </ol>
+          <a class="btn" href="#join" data-role="sitter">Start with the waitlist</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section faq" id="faq">
+      <div class="wrap narrow">
+        <h2 class="section-title">Questions</h2>
+        <details>
+          <summary>How much will it cost?</summary>
+          <p>Pricing isn’t set yet. Founding sitters get free access during the founding period, and everyone on the waitlist will hear the price before being asked to pay anything.</p>
+        </details>
+        <details>
+          <summary>Which devices will it work on?</summary>
+          <p>iPhone, Android and the web, all from one account, so you can plan the week on a laptop and run the day from your phone. Your clients never need the app: their request link works in any web browser.</p>
+        </details>
+        <details>
+          <summary>What happens to my data and my clients’ data?</summary>
+          <p>Client home info is yours. It’s stored securely, never sold and never used for advertising. You can export or delete it at any time. For the waitlist, we keep only what you enter in the form and use it only to email you about Burrow &amp; Den; the <a href="privacy.html">privacy policy</a> explains how to have it deleted.</p>
+        </details>
+        <details>
+          <summary>Do my clients need an account?</summary>
+          <p>No. Each client gets a private link to request dates. It works without signing up, and you can turn a link off at any time.</p>
+        </details>
+        <details>
+          <summary>I signed up but didn’t get an email.</summary>
+          <p>Check your spam or promotions folder for a message from Burrow &amp; Den. If it isn’t there, submit the form again and we’ll send a fresh link. Unconfirmed sign-ups are deleted after 30 days.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="brand-small">Burrow &amp; Den</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:hello@burrowandden.app">hello@burrowandden.app</a>
+      </nav>
+      <p class="fine">© 2026 Burrow &amp; Den</p>
+    </div>
+  </footer>
+</body>
+</html>

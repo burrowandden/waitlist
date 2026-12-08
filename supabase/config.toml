@@ -1,0 +1,13 @@
+# Only the settings this project changes. `supabase init` adds the rest with defaults.
+project_id = "burrowandden"
+
+# The site calls these from the browser without a Supabase session,
+# so they must not require a JWT. Each function checks Origin and rate-limits itself.
+[functions.waitlist-signup]
+verify_jwt = false
+
+[functions.waitlist-confirm]
+verify_jwt = false
+
+[functions.founding-apply]
+verify_jwt = false
