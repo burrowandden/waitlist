@@ -1,0 +1,415 @@
+{
+  "_readme": "All the copy for the site, its form messages and its emails. Edit here, then run: node translations/build.mjs. See translations/README.md.",
+  "site": {
+    "_note": "Filled in wherever {site.name} appears. The build warns about any [BRACKETS] left in this file.",
+    "contactEmail": "hello@burrowandden.app"
+  },
+
+  "common": {
+    "brand": "Burrow & Den",
+    "homeLabel": "Burrow & Den home",
+    "skipLink": "Skip to content",
+    "nav": {
+      "label": "Main",
+      "features": "Features",
+      "founding": "Founding sitters",
+      "faq": "FAQ",
+      "join": "Join the waitlist"
+    },
+    "footer": {
+      "label": "Footer",
+      "privacy": "Privacy policy",
+      "terms": "Terms",
+      "email": "{site.contactEmail}",
+      "emailHref": "mailto:{site.contactEmail}",
+      "copyright": "© 2026 Burrow & Den"
+    }
+  },
+
+  "home": {
+    "meta": {
+      "title": "Burrow & Den · Walks by day. Stays by night.",
+      "description": "Burrow & Den is the app for pet sitters and dog walkers: a time-away clock for overnight stays, home info for every client, and a request link your clients can use instead of texting.",
+      "ogTitle": "Burrow & Den · Walks by day. Stays by night.",
+      "ogDescription": "The app for pet sitters and dog walkers. Join the waitlist or apply to be a founding sitter."
+    },
+    "hero": {
+      "eyebrow": "For pet sitters and dog walkers",
+      "titleDay": "Walks by day.",
+      "titleNight": "Stays by night.",
+      "lede": "One app for the whole job: a clock that tracks how long the pets have been alone, every client’s home info in one place, and a link clients use to request dates instead of texting you. On iPhone, Android and the web.",
+      "caption": "The stay screen. The clock counts while the pets are alone.",
+      "phone": {
+        "description": "The stay screen: Max has been alone 1 hour 50 minutes of a 4 hour limit, back by 5:30, with today's routine underneath",
+        "statusTime": "9:41",
+        "stay": "Night 2 of 4 · Dec 7–10",
+        "petName": "Max",
+        "petDetails": "Golden retriever · The Parkers",
+        "elapsed": "1h 50m",
+        "limit": "of 4h",
+        "aloneSince": "ALONE SINCE 1:30",
+        "backBy": "Back by 5:30",
+        "next": "Then dinner at 6:00",
+        "button": "I’m back with Max",
+        "routineTitle": "Today’s routine",
+        "routineProgress": "3 of 5 done",
+        "routine": [
+          {
+            "task": "Breakfast · 1 cup",
+            "time": "7:30"
+          },
+          {
+            "task": "Apoquel in food",
+            "time": "7:30"
+          },
+          {
+            "task": "Morning walk · 30 min",
+            "time": "8:00"
+          },
+          {
+            "task": "Dinner · 1 cup",
+            "time": "6:00"
+          },
+          {
+            "task": "Evening walk",
+            "time": "7:00"
+          }
+        ]
+      }
+    },
+    "signup": {
+      "title": "Join the waitlist",
+      "note": "We’ll email you when the app opens. Sitters can apply for free founding access after confirming.",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "firstName": "First name",
+      "city": "City",
+      "roleLegend": "I’m a…",
+      "roleSitter": "Sitter or walker",
+      "roleOwner": "Pet owner",
+      "roleOther": "Other",
+      "servicesLegend": "Mostly…",
+      "servicesWalks": "Walks",
+      "servicesStays": "Stays",
+      "servicesBoth": "Both",
+      "consent": "Email me about the Burrow & Den launch and early access. I can unsubscribe at any time.",
+      "consentPrivacy": "See the <a href=\"privacy.html\">privacy policy</a>.",
+      "submit": "Join the waitlist"
+    },
+    "problem": {
+      "title": "Right now, the job lives in your head",
+      "cards": [
+        {
+          "title": "Instructions everywhere",
+          "body": "Feeding notes in a text thread from March. The alarm code in a binder on the counter. Meds on a sticky note. Every client keeps it somewhere different."
+        },
+        {
+          "title": "Time away, counted in your head",
+          "body": "You popped out at 5:40. Or was it 6? On an overnight stay, how long the pets have been alone is the thing you can’t afford to guess."
+        },
+        {
+          "title": "Requests lost in personal texts",
+          "body": "“Are you free the 14th to the 18th?” lands between the family group chat and your dentist’s reminders, and it’s buried by Thursday."
+        }
+      ]
+    },
+    "features": {
+      "title": "Three things, done properly",
+      "items": [
+        {
+          "title": "Time-away clock",
+          "body": "Tap when you leave, tap when you’re back. The clock shows how long the pets have been alone and when you need to be home, against the limit you agreed with the owner."
+        },
+        {
+          "title": "Home info for every client",
+          "body": "Feeding, meds, quirks, vet, keys, Wi-Fi, which light switch does what. One page per client, there when you open the visit."
+        },
+        {
+          "title": "A request link for clients",
+          "body": "Each client gets their own link to ask for dates. No account, no app to install. Requests arrive in one list, not in your texts."
+        }
+      ]
+    },
+    "walkers": {
+      "eyebrow": "For walkers too",
+      "title": "Your whole day, in order",
+      "body": "The Today timeline lines up every walk and drop-in with the address, the pets and the notes you need, so you can go from one door to the next without scrolling back through messages.",
+      "timelineLabel": "Example Today timeline",
+      "timeline": [
+        {
+          "time": "8:00 am",
+          "title": "Walk · Biscuit",
+          "detail": "30 min · lead on the hook by the door"
+        },
+        {
+          "time": "11:30 am",
+          "title": "Drop-in · Pepper & Sage",
+          "detail": "Fresh water, litter, 1 sachet each"
+        },
+        {
+          "time": "1:00 pm",
+          "title": "Group walk · 3 dogs",
+          "detail": "Olive, Rufus, Tilly · park loop"
+        },
+        {
+          "time": "7:00 pm",
+          "title": "Stay · Max",
+          "detail": "Night 2 of 4 · clock limit 4h"
+        }
+      ]
+    },
+    "founding": {
+      "eyebrow": "Founding sitters",
+      "title": "Help shape it. Use it free.",
+      "body": "We’re looking for a small group of working sitters and walkers to use Burrow & Den with real clients before it launches. You get free early access; we get honest feedback.",
+      "perks": [
+        "Free access during the founding period",
+        "Use it with your own clients for at least two weeks",
+        "A short call or two about what works and what doesn’t"
+      ],
+      "applyTitle": "How to apply",
+      "steps": [
+        "Join the waitlist as a sitter or walker.",
+        "Click the link in your confirmation email.",
+        "Fill in the two-minute application on the page that opens."
+      ],
+      "cta": "Start with the waitlist"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        {
+          "q": "How much will it cost?",
+          "a": "Pricing isn’t set yet. Founding sitters get free access during the founding period, and everyone on the waitlist will hear the price before being asked to pay anything."
+        },
+        {
+          "q": "Which devices will it work on?",
+          "a": "iPhone, Android and the web, all from one account, so you can plan the week on a laptop and run the day from your phone. Your clients never need the app: their request link works in any web browser."
+        },
+        {
+          "q": "Do my clients need an account?",
+          "a": "No. Each client gets a private link to request dates. It works without signing up, and you can turn a link off at any time."
+        },
+        {
+          "q": "I signed up but didn’t get an email.",
+          "a": "Check your spam or promotions folder for a message from Burrow & Den. If it isn’t there, submit the form again and we’ll send a fresh link."
+        }
+      ]
+    }
+  },
+
+  "confirm": {
+    "meta": {
+      "title": "Confirm your email · Burrow & Den"
+    },
+    "title": "One click to finish",
+    "intro": "Confirm your email to join the Burrow & Den waitlist.",
+    "button": "Confirm my email",
+    "notSitterQuestion": "Do you also work as a pet sitter or dog walker?",
+    "notSitterButton": "Apply to be a founding sitter",
+    "apply": {
+      "title": "Apply to be a founding sitter",
+      "lead": "Free early access in exchange for honest feedback. It takes about two minutes.",
+      "optional": "(optional)",
+      "servicesLegend": "Which services do you offer?",
+      "services": {
+        "walks": "Dog walks",
+        "dropIns": "Drop-in visits",
+        "overnightStays": "Overnight stays",
+        "boarding": "Boarding at my home",
+        "other": "Other"
+      },
+      "clientsLabel": "Roughly how many clients do you see in a month?",
+      "clients": {
+        "choose": "Choose…",
+        "1-5": "1 to 5",
+        "6-15": "6 to 15",
+        "16-30": "16 to 30",
+        "31+": "More than 30"
+      },
+      "platformsLegend": "What do you use today to run your business?",
+      "platforms": {
+        "rover": "Rover",
+        "wag": "Wag",
+        "timeToPet": "Time To Pet",
+        "careCom": "Care.com",
+        "notesTexts": "Notes, texts or spreadsheets",
+        "other": "Something else"
+      },
+      "platformsOtherLabel": "Anything else you use?",
+      "phoneLegend": "Your phone",
+      "phoneIphone": "iPhone",
+      "phoneAndroid": "Android",
+      "willTestLegend": "Can you use it with real clients for at least two weeks?",
+      "willTestYes": "Yes",
+      "willTestNo": "Not sure yet",
+      "interviewLegend": "Are you OK with a short call about how it’s going?",
+      "interviewYes": "Yes",
+      "interviewNo": "I’d rather not",
+      "notesLabel": "Anything you’d like us to know?",
+      "submit": "Send application"
+    }
+  },
+
+  "notFound": {
+    "meta": {
+      "title": "Page not found · Burrow & Den"
+    },
+    "title": "Nobody’s home at this address.",
+    "body": "The page you were looking for isn’t here. <a href=\"/\">Head back to the home page</a>."
+  },
+
+  "legal": {
+    "_note": "Written from what the site actually does: Supabase, Resend and GitHub Pages; no cookies or analytics. If you turn on Plausible or Turnstile, add them under privacy “Who we share it with”. Have a lawyer review before relying on these.",
+    "lastUpdated": "Last updated: December 7, 2026"
+  },
+
+  "privacy": {
+    "meta": {
+      "title": "Privacy policy · Burrow & Den"
+    },
+    "title": "Privacy policy",
+    "intro": "This policy explains what Burrow & Den (“we”) collects through this website and its waitlist, and what we do with it. Questions or requests: <a href=\"mailto:{site.contactEmail}\">{site.contactEmail}</a>.",
+    "sections": [
+      {
+        "title": "What we collect",
+        "body": "<p>When you join the waitlist: your email address and, if you choose to give them, your first name, city, whether you’re a sitter, owner or other, and the services you mostly offer. We also record when you agreed to receive emails and the wording you agreed to.</p><p>If you apply to be a founding sitter: your answers to the application questions and any notes you add.</p><p>To stop spam, we briefly keep a scrambled (hashed) form of your IP address and email address. Our hosting provider may also log IP addresses to keep the site running securely. We don’t use cookies or advertising trackers.</p>"
+      },
+      {
+        "title": "How we use it",
+        "body": "<p>To confirm your email address, send you news about the Burrow & Den launch and early access, choose founding sitters and talk to them about their feedback, and keep the site secure. We email you because you agreed to it; everything else is needed to run and protect the site.</p><p>We don’t sell your information or use it for advertising.</p>"
+      },
+      {
+        "title": "Who we share it with",
+        "body": "<p>Only the companies that run the service for us: Supabase (database), Resend (email) and GitHub (website hosting). They may process data in the United States and other countries under their own data-protection terms. We’ll also share information if the law requires it.</p>"
+      },
+      {
+        "title": "How long we keep it",
+        "body": "<ul><li>Sign-ups that are never confirmed: deleted after 30 days.</li><li>Spam-protection hashes: deleted within a day.</li><li>Everything else: until you unsubscribe or ask us to delete it.</li></ul>"
+      },
+      {
+        "title": "Your choices",
+        "body": "<p>You can unsubscribe at any time using the link in our emails or by emailing us. To see, correct or delete your information, email <a href=\"mailto:{site.contactEmail}\">{site.contactEmail}</a> from the address you signed up with and we’ll reply within 30 days. Depending on where you live, you may also be able to complain to your local data protection authority.</p>"
+      },
+      {
+        "title": "Children",
+        "body": "<p>The site isn’t meant for anyone under 16, and we don’t knowingly collect their information.</p>"
+      },
+      {
+        "title": "Changes",
+        "body": "<p>If we change this policy, we’ll update the date at the top. If the change is significant, we’ll also email the waitlist.</p>"
+      }
+    ]
+  },
+
+  "terms": {
+    "meta": {
+      "title": "Terms · Burrow & Den"
+    },
+    "title": "Terms",
+    "intro": "These terms apply to the Burrow & Den website and waitlist (“we” means Burrow & Den). By using the site or joining the waitlist, you agree to them. The app will have its own terms when it launches.",
+    "sections": [
+      {
+        "title": "The waitlist",
+        "body": "<p>Joining is free and doesn’t commit you to anything. It doesn’t guarantee access on any date or at any price, and we may change or close the waitlist at any time.</p>"
+      },
+      {
+        "title": "Founding sitters",
+        "body": "<p>Applying doesn’t guarantee a place. If you’re chosen, early access is free for the founding period described in your invitation. Pre-release software can change, have bugs or be unavailable, so keep your own copy of anything important, such as client details.</p>"
+      },
+      {
+        "title": "Using the site",
+        "body": "<p>Please only submit your own details, and don’t try to disrupt the site, get around its spam protection or sign up in bulk.</p>"
+      },
+      {
+        "title": "Our name and content",
+        "body": "<p>The Burrow & Den name, logo and website content belong to us. Please don’t use them without our permission.</p>"
+      },
+      {
+        "title": "No guarantees",
+        "body": "<p>The site and waitlist are provided “as is”, without warranties of any kind, as far as the law allows. To the same extent, we aren’t liable for any loss arising from your use of them. Nothing in these terms limits liability that can’t be limited by law.</p>"
+      },
+      {
+        "title": "Changes",
+        "body": "<p>We may update these terms. When we do, we’ll change the date at the top. Continuing to use the site means you accept the new version.</p>"
+      },
+      {
+        "title": "Contact",
+        "body": "<p><a href=\"mailto:{site.contactEmail}\">{site.contactEmail}</a></p>"
+      }
+    ]
+  },
+
+  "app": {
+    "_note": "Messages shown by the forms (assets/app.js). Plain text, no HTML. {email} and {name} are filled in when shown.",
+    "notConnected": "The site isn’t connected to its backend yet.",
+    "networkError": "Couldn’t reach the server. Check your connection and try again.",
+    "tooManyTries": "Too many tries from this connection. Please wait a little and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "signup": {
+      "invalidEmail": "Please enter a valid email address.",
+      "needConsent": "Please tick the box so we can email you.",
+      "needCheck": "Please complete the check above the button.",
+      "sending": "Sending…",
+      "doneTitle": "Check your inbox",
+      "sent": "We’ve sent a confirmation link to {email}. Click it to join the list.",
+      "sentSitter": "We’ve sent a confirmation link to {email}. Click it to join the list and apply to be a founding sitter."
+    },
+    "confirm": {
+      "missingToken": "This link is missing its code. Open the link from your email again, or sign up again on the home page to get a new one.",
+      "confirming": "Confirming…",
+      "title": "You’re on the list.",
+      "titleNamed": "Thanks, {name}. You’re on the list.",
+      "intro": "We’ll email you when Burrow & Den opens.",
+      "hasApplication": "We have your application. You can update it below."
+    },
+    "apply": {
+      "needServices": "Pick at least one service you offer.",
+      "needClients": "Pick roughly how many clients you see a month.",
+      "needPhone": "Tell us which phone you use.",
+      "needYesNo": "Please answer the two yes/no questions.",
+      "sending": "Sending…",
+      "received": "Application received. Thank you! We read every one and will email you either way."
+    }
+  },
+
+  "email": {
+    "_note": "Emails sent by the Supabase functions. Plain text, no HTML; each paragraph is used in both the HTML and plain-text versions. {name} is the person's first name. Redeploy the functions after changing these.",
+    "brand": "Burrow & Den",
+    "greeting": "Hi,",
+    "greetingNamed": "Hi {name},",
+    "footerPrivacy": "Privacy policy",
+    "confirm": {
+      "subject": "Confirm your email for Burrow & Den",
+      "heading": "Confirm your email",
+      "body": "Thanks for joining the Burrow & Den waitlist. Use the link below to confirm your email. If you’re a sitter or walker, the same page lets you apply for free founding access.",
+      "button": "Confirm my email",
+      "footnote": "This link works for 7 days. If you didn’t sign up, ignore this email and we’ll delete your address within 30 days."
+    },
+    "alreadyConfirmed": {
+      "subject": "You’re already on the Burrow & Den waitlist",
+      "heading": "You’re already on the list",
+      "body": "Someone (hopefully you) signed up again with this address. You’re already on the Burrow & Den waitlist, so there’s nothing more to do. If you’d like to apply as a founding sitter or update your application, use this link:",
+      "button": "Open my application",
+      "footnote": "The link works for 30 days. If this wasn’t you, you can ignore this email."
+    }
+  },
+
+  "server": {
+    "_note": "Error messages returned by the Supabase functions and shown in the forms. Plain text. Redeploy the functions after changing these.",
+    "genericError": "Something went wrong on our side. Please try again.",
+    "rateLimited": "Too many requests. Please wait a little and try again.",
+    "invalidField": "Invalid {field}.",
+    "fieldTooLong": "{field} is too long.",
+    "checkMissing": "Please complete the check and try again.",
+    "checkFailed": "The check didn’t pass. Please try again.",
+    "emailSendFailed": "We couldn’t send your confirmation email. Please try again in a minute.",
+    "invalidEmail": "Please enter a valid email address.",
+    "needConsent": "Please tick the box so we can email you.",
+    "confirmLinkExpired": "This link has expired or has been replaced by a newer one. Sign up again on the home page and we’ll send a fresh link.",
+    "applyLinkExpired": "This link has expired. Sign up again on the home page with the same email and we’ll send you a new one.",
+    "confirmFirst": "Please confirm your email first.",
+    "needServices": "Pick at least one service you offer.",
+    "needYesNo": "Please answer the two yes/no questions."
+  }
+}

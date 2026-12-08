@@ -2,15 +2,16 @@
 // Body: { email, first_name?, city?, role?, services?, consent: true, company? (honeypot), turnstile_token? }
 // Always answers the same way for new, pending and confirmed addresses, so the form
 // can't be used to find out who is on the list.
+import { COPY } from "../_shared/copy.ts";
 import { sendAlreadyConfirmedEmail, sendConfirmEmail } from "../_shared/email.ts";
 import {
   clientIp, db, EMAIL_RE, hashKey, HttpError, json, oneOf, optStr, randomToken,
   rateLimit, serve, sha256Hex, verifyTurnstile,
 } from "../_shared/util.ts";
 
-// Must match the checkbox wording on the site. Change both together.
-const CONSENT_TEXT =
-  "Email me about the Burrow & Den launch and early access. I can unsubscribe at any time.";
+// The checkbox wording on the site (home.signup.consent in translations/en.json),
+// stored with each sign-up as the record of what the person agreed to.
+const CONSENT_TEXT = COPY.consentText;
 
 const DAY = 24 * 60 * 60 * 1000;
 const OK = { ok: true };
@@ -23,8 +24,8 @@ serve(async (req, body) => {
   await rateLimit(await hashKey("signup:ip", ip), 5, 3600);
 
   const email = optStr(body.email, 254, "Email");
-  if (!email || !EMAIL_RE.test(email)) throw new HttpError(400, "Please enter a valid email address.");
-  if (body.consent !== true) throw new HttpError(400, "Please tick the box so we can email you.");
+  if (!email || !EMAIL_RE.test(email)) throw new HttpError(400, COPY.server.invalidEmail);
+  if (body.consent !== true) throw new HttpError(400, COPY.server.needConsent);
 
   const firstName = optStr(body.first_name, 80, "First name");
   const city = optStr(body.city, 120, "City");

@@ -2,11 +2,11 @@
 // Body: { token }
 // Sets confirmed_at on first use. The same link then keeps working for 30 days so the
 // person can open (and come back to) the founding-sitter application.
+import { COPY } from "../_shared/copy.ts";
 import { clientIp, db, hashKey, HttpError, json, rateLimit, serve, sha256Hex, TOKEN_RE } from "../_shared/util.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
-const EXPIRED =
-  "This link has expired or has been replaced by a newer one. Sign up again on the home page and we’ll send a fresh link.";
+const EXPIRED = COPY.server.confirmLinkExpired;
 
 serve(async (req, body) => {
   await rateLimit(await hashKey("confirm:ip", clientIp(req)), 30, 3600);

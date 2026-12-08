@@ -5,10 +5,13 @@ The pre-launch website for Burrow & Den: a landing page, a waitlist with double 
 ```
 index.html            Landing page (hero, problem, features, walkers, founding sitters, FAQ, footer)
 confirm.html          Confirmation link target: confirms the email, then shows the founding-sitter application
-privacy.html          DRAFT privacy policy (replace before launch)
-terms.html            DRAFT terms (replace before launch)
+privacy.html          Privacy policy
+terms.html            Terms
+translations/en.json  ← all the copy: pages, form messages, emails, legal text (see translations/README.md)
+translations/build.mjs  Copies en.json into the pages and functions: node translations/build.mjs
 404.html, robots.txt, CNAME, .nojekyll
-assets/config.js      ← the only file you need to edit for the site
+assets/config.js      ← site settings (backend URL, Turnstile key)
+assets/copy.js        Generated from en.json: form messages
 assets/app.js         Form logic
 assets/styles.css     Brand colours and type, matching the app's Brand board
 assets/fonts/         Manrope (self-hosted, SIL Open Font License), so no Google Fonts request
@@ -19,6 +22,7 @@ supabase/
   functions/waitlist-confirm          Sets confirmed_at; returns any existing application
   functions/founding-apply            Saves the application; sets founding_applicant
   functions/_shared                   CORS, validation, rate limiting, Turnstile, email
+  functions/_shared/copy.ts           Generated from en.json: email text and error messages
 ```
 
 ## How the flow works
@@ -75,11 +79,11 @@ supabase functions deploy     # deploys all three; config.toml keeps verify_jwt 
 
 ### 5. Analytics (optional)
 
-Add the domain in Plausible, then uncomment the two Plausible lines in the `<head>` of `index.html`. The site sends three custom events: `Waitlist signup`, `Waitlist confirmed` and `Founding application`. Add them as goals in Plausible to see conversion.
+Add the domain in Plausible, then uncomment the two Plausible lines in the `<head>` of `index.html`. The site sends three custom events: `Waitlist signup`, `Waitlist confirmed` and `Founding application`. Add them as goals in Plausible to see conversion. Then add Plausible to the privacy policy in `translations/en.json` (`privacy.sections`, "Who we share it with") and run the build.
 
 ### 6. Turnstile (only if spam appears)
 
-Create a Turnstile widget in Cloudflare for `burrowandden.app`. Put the site key in `assets/config.js` (`turnstileSiteKey`), then run `supabase secrets set TURNSTILE_SECRET_KEY=...`. The form shows the widget and the function enforces it. Leave both empty to switch it off.
+Create a Turnstile widget in Cloudflare for `burrowandden.app`. Put the site key in `assets/config.js` (`turnstileSiteKey`), then run `supabase secrets set TURNSTILE_SECRET_KEY=...`. The form shows the widget and the function enforces it. Leave both empty to switch it off. If you turn it on, add Cloudflare to the privacy policy the same way.
 
 ## Local testing
 
@@ -94,10 +98,9 @@ Open http://localhost:8000. The confirmation email will link to `localhost:8000/
 
 ## Before collecting real emails
 
-- [ ] Replace `privacy.html` and `terms.html` with generated policies and get them reviewed. Keep the facts listed in the draft accurate (what's collected, the processors, the 30-day deletion), fill in every `[BRACKET]`, and remove the draft banners.
+- [ ] Have the privacy policy and terms reviewed. They don't name a legal entity or governing law yet: add both once Burrow & Den is an LLC. They describe the setup as it is now. If you turn on Plausible or Turnstile, add it to the privacy policy's "Who we share it with" section.
 - [ ] Replace the illustrated stay screen in the hero with a real screenshot when there is one.
 - [ ] Send yourself a test sign-up and check the email lands in the inbox, not spam.
-- [ ] Make sure the checkbox wording in `index.html` still matches `CONSENT_TEXT` in `waitlist-signup/index.ts`. The stored consent record depends on them matching.
 
 ## Not built yet
 

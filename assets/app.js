@@ -2,10 +2,19 @@
   "use strict";
 
   var cfg = window.BD_CONFIG || {};
+  // Messages come from translations/en.json ("app" section) via assets/copy.js.
+  var copy = window.BD_COPY || {};
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  // t("signup.sent", { email: "a@b.c" }) → the message with {email} filled in.
+  function t(key, vars) {
+    var s = key.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, copy);
+    if (typeof s !== "string") return key;
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+  }
 
   function track(name) {
     try { if (typeof window.plausible === "function") window.plausible(name); } catch (e) { /* ignore */ }
@@ -19,7 +28,7 @@
 
   function api(fn, body) {
     if (!cfg.functionsUrl || cfg.functionsUrl.indexOf("YOUR-PROJECT-REF") !== -1) {
-      return Promise.resolve({ ok: false, status: 0, data: { error: "The site isn’t connected to its backend yet." } });
+      return Promise.resolve({ ok: false, status: 0, data: { error: t("notConnected") } });
     }
     return fetch(cfg.functionsUrl.replace(/\/$/, "") + "/" + fn, {
       method: "POST",
@@ -30,13 +39,13 @@
         return { ok: res.ok, status: res.status, data: data };
       });
     }).catch(function () {
-      return { ok: false, status: 0, data: { error: "Couldn’t reach the server. Check your connection and try again." } };
+      return { ok: false, status: 0, data: { error: t("networkError") } };
     });
   }
 
   function errorText(r) {
-    if (r.status === 429) return "Too many tries from this connection. Please wait a little and try again.";
-    return (r.data && r.data.error) || "Something went wrong. Please try again.";
+    if (r.status === 429) return t("tooManyTries");
+    return (r.data && r.data.error) || t("genericError");
   }
 
   // ---- Cloudflare Turnstile (only if a site key is configured) ----
@@ -89,18 +98,18 @@
       if (!EMAIL_RE.test(email)) {
         $("#email").setAttribute("aria-invalid", "true");
         $("#email").focus();
-        return setStatus(status, "Please enter a valid email address.", "error");
+        return setStatus(status, t("signup.invalidEmail"), "error");
       }
       if (!consent) {
         $("#consent").focus();
-        return setStatus(status, "Please tick the box so we can email you.", "error");
+        return setStatus(status, t("signup.needConsent"), "error");
       }
       if (cfg.turnstileSiteKey && !turnstileToken) {
-        return setStatus(status, "Please complete the check above the button.", "error");
+        return setStatus(status, t("signup.needCheck"), "error");
       }
 
       btn.disabled = true;
-      setStatus(status, "Sending…");
+      setStatus(status, t("signup.sending"));
       api("waitlist-signup", {
         email: email,
         first_name: $("#first_name").value.trim(),
@@ -114,9 +123,8 @@
         btn.disabled = false;
         if (r.ok) {
           form.classList.add("is-done");
-          $(".form-title", form).textContent = "Check your inbox";
-          setStatus(status, "We’ve sent a confirmation link to " + email + ". Click it to join the list" +
-            (checked(form, "role") === "sitter" ? " and apply to be a founding sitter." : "."), "ok");
+          $(".form-title", form).textContent = t("signup.doneTitle");
+          setStatus(status, t(checked(form, "role") === "sitter" ? "signup.sentSitter" : "signup.sent", { email: email }), "ok");
           track("Waitlist signup");
         } else {
           setStatus(status, errorText(r), "error");
@@ -140,7 +148,7 @@
     var notSitter = $("#not-sitter");
 
     if (!token) {
-      $("#confirm-intro").textContent = "This link is missing its code. Open the link from your email again, or sign up again on the home page to get a new one.";
+      $("#confirm-intro").textContent = t("confirm.missingToken");
       confirmBtn.classList.add("hidden");
       return;
     }
@@ -159,19 +167,19 @@
 
     confirmBtn.addEventListener("click", function () {
       confirmBtn.disabled = true;
-      setStatus(confirmStatus, "Confirming…");
+      setStatus(confirmStatus, t("confirm.confirming"));
       api("waitlist-confirm", { token: token }).then(function (r) {
         confirmBtn.disabled = false;
         if (!r.ok) return setStatus(confirmStatus, errorText(r), "error");
         track("Waitlist confirmed");
         var d = r.data;
         confirmBtn.classList.add("hidden");
-        $("#confirm-title").textContent = (d.first_name ? "Thanks, " + d.first_name + ". " : "") + "You’re on the list.";
-        $("#confirm-intro").textContent = "We’ll email you when Burrow & Den opens.";
+        $("#confirm-title").textContent = d.first_name ? t("confirm.titleNamed", { name: d.first_name }) : t("confirm.title");
+        $("#confirm-intro").textContent = t("confirm.intro");
         setStatus(confirmStatus, "");
         if (d.application) {
           prefill(d.application);
-          $("#apply-lead").textContent = "We have your application. You can update it below.";
+          $("#apply-lead").textContent = t("confirm.hasApplication");
         }
         if (d.role === "sitter" || d.application) {
           applyBox.classList.remove("hidden");
@@ -201,19 +209,19 @@
         ok_to_interview: checked(applyForm, "ok_interview") === "yes",
         notes: $("#notes").value.trim()
       };
-      if (!body.services.length) return setStatus(status, "Pick at least one service you offer.", "error");
-      if (!body.clients_per_month) return setStatus(status, "Pick roughly how many clients you see a month.", "error");
-      if (!body.phone_type) return setStatus(status, "Tell us which phone you use.", "error");
-      if (!checked(applyForm, "will_test") || !checked(applyForm, "ok_interview")) return setStatus(status, "Please answer the two yes/no questions.", "error");
+      if (!body.services.length) return setStatus(status, t("apply.needServices"), "error");
+      if (!body.clients_per_month) return setStatus(status, t("apply.needClients"), "error");
+      if (!body.phone_type) return setStatus(status, t("apply.needPhone"), "error");
+      if (!checked(applyForm, "will_test") || !checked(applyForm, "ok_interview")) return setStatus(status, t("apply.needYesNo"), "error");
 
       btn.disabled = true;
-      setStatus(status, "Sending…");
+      setStatus(status, t("apply.sending"));
       api("founding-apply", body).then(function (r) {
         btn.disabled = false;
         if (!r.ok) return setStatus(status, errorText(r), "error");
         track("Founding application");
         applyForm.classList.add("hidden");
-        $("#apply-lead").textContent = "Application received. Thank you! We read every one and will email you either way.";
+        $("#apply-lead").textContent = t("apply.received");
       });
     });
   }
