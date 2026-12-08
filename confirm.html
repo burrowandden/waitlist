@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Confirm your email · Burrow &amp; Den</title>
+  <!-- Text on this page comes from translations/en.json (see data-copy attributes). Edit it there, then run: node translations/build.mjs -->
+  <title data-copy="confirm.meta.title">Confirm your email · Burrow &amp; Den</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/config.js"></script>
+  <script src="assets/copy.js"></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="/" aria-label="Burrow & Den home">
+      <a class="brand" href="/" aria-label="Burrow &amp; Den home" data-copy-aria-label="common.homeLabel">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1F2A44"/><g fill="none" stroke="#FAF6EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 37h36"/><path d="M9 37c2.3-11.5 8.6-17.7 15-17.7s12.7 6.2 15 17.7"/><path d="M18 37v-6a6 6 0 0 1 12 0v6"/></g><circle cx="24" cy="31" r="3.6" fill="#F09A3E"/></svg>
-        <span>Burrow &amp; Den</span>
+        <span data-copy="common.brand">Burrow &amp; Den</span>
       </a>
     </div>
   </header>
@@ -24,90 +26,90 @@
   <main id="confirm-page" class="page">
     <div class="wrap">
       <section id="confirm-box" class="card">
-        <h1 id="confirm-title">One click to finish</h1>
-        <p id="confirm-intro">Confirm your email to join the Burrow &amp; Den waitlist.</p>
-        <button id="confirm-btn" class="btn" type="button">Confirm my email</button>
+        <h1 id="confirm-title" data-copy="confirm.title">One click to finish</h1>
+        <p id="confirm-intro" data-copy="confirm.intro">Confirm your email to join the Burrow &amp; Den waitlist.</p>
+        <button id="confirm-btn" class="btn" type="button" data-copy="confirm.button">Confirm my email</button>
         <p id="confirm-status" class="form-status" role="status" aria-live="polite"></p>
 
         <div id="not-sitter" class="hidden">
-          <p>Do you also work as a pet sitter or dog walker?</p>
-          <button id="show-apply" class="btn btn-small" type="button">Apply to be a founding sitter</button>
+          <p data-copy="confirm.notSitterQuestion">Do you also work as a pet sitter or dog walker?</p>
+          <button id="show-apply" class="btn btn-small" type="button" data-copy="confirm.notSitterButton">Apply to be a founding sitter</button>
         </div>
       </section>
 
       <section id="apply-box" class="card hidden" style="margin-top:24px">
-        <h2>Apply to be a founding sitter</h2>
-        <p id="apply-lead">Free early access in exchange for honest feedback. It takes about two minutes.</p>
+        <h2 data-copy="confirm.apply.title">Apply to be a founding sitter</h2>
+        <p id="apply-lead" data-copy="confirm.apply.lead">Free early access in exchange for honest feedback. It takes about two minutes.</p>
 
         <form id="apply-form" novalidate>
           <fieldset class="field">
-            <legend>Which services do you offer?</legend>
+            <legend data-copy="confirm.apply.servicesLegend">Which services do you offer?</legend>
             <div class="chips check-group">
-              <label class="chip"><input type="checkbox" name="services" value="walks"><span>Dog walks</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="drop_ins"><span>Drop-in visits</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="overnight_stays"><span>Overnight stays</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="boarding"><span>Boarding at my home</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="other"><span>Other</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="walks"><span data-copy="confirm.apply.services.walks">Dog walks</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="drop_ins"><span data-copy="confirm.apply.services.dropIns">Drop-in visits</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="overnight_stays"><span data-copy="confirm.apply.services.overnightStays">Overnight stays</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="boarding"><span data-copy="confirm.apply.services.boarding">Boarding at my home</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="other"><span data-copy="confirm.apply.services.other">Other</span></label>
             </div>
           </fieldset>
 
           <div class="field">
-            <label for="clients_per_month">Roughly how many clients do you see in a month?</label>
+            <label for="clients_per_month" data-copy="confirm.apply.clientsLabel">Roughly how many clients do you see in a month?</label>
             <select id="clients_per_month" name="clients_per_month">
-              <option value="">Choose…</option>
-              <option value="1-5">1 to 5</option>
-              <option value="6-15">6 to 15</option>
-              <option value="16-30">16 to 30</option>
-              <option value="31+">More than 30</option>
+              <option value="" data-copy="confirm.apply.clients.choose">Choose…</option>
+              <option value="1-5" data-copy="confirm.apply.clients.1-5">1 to 5</option>
+              <option value="6-15" data-copy="confirm.apply.clients.6-15">6 to 15</option>
+              <option value="16-30" data-copy="confirm.apply.clients.16-30">16 to 30</option>
+              <option value="31+" data-copy="confirm.apply.clients.31+">More than 30</option>
             </select>
           </div>
 
           <fieldset class="field">
-            <legend>What do you use today to run your business?</legend>
+            <legend data-copy="confirm.apply.platformsLegend">What do you use today to run your business?</legend>
             <div class="chips check-group">
-              <label class="chip"><input type="checkbox" name="platforms" value="rover"><span>Rover</span></label>
-              <label class="chip"><input type="checkbox" name="platforms" value="wag"><span>Wag</span></label>
-              <label class="chip"><input type="checkbox" name="platforms" value="time_to_pet"><span>Time To Pet</span></label>
-              <label class="chip"><input type="checkbox" name="platforms" value="care_com"><span>Care.com</span></label>
-              <label class="chip"><input type="checkbox" name="platforms" value="notes_texts"><span>Notes, texts or spreadsheets</span></label>
-              <label class="chip"><input type="checkbox" name="platforms" value="other"><span>Something else</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="rover"><span data-copy="confirm.apply.platforms.rover">Rover</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="wag"><span data-copy="confirm.apply.platforms.wag">Wag</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="time_to_pet"><span data-copy="confirm.apply.platforms.timeToPet">Time To Pet</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="care_com"><span data-copy="confirm.apply.platforms.careCom">Care.com</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="notes_texts"><span data-copy="confirm.apply.platforms.notesTexts">Notes, texts or spreadsheets</span></label>
+              <label class="chip"><input type="checkbox" name="platforms" value="other"><span data-copy="confirm.apply.platforms.other">Something else</span></label>
             </div>
           </fieldset>
           <div class="field">
-            <label for="platforms_other">Anything else you use? <span style="font-weight:400">(optional)</span></label>
+            <label for="platforms_other"><span data-copy="confirm.apply.platformsOtherLabel">Anything else you use?</span> <span style="font-weight:400" data-copy="confirm.apply.optional">(optional)</span></label>
             <input id="platforms_other" name="platforms_other" type="text" maxlength="200">
           </div>
 
           <fieldset class="field">
-            <legend>Your phone</legend>
+            <legend data-copy="confirm.apply.phoneLegend">Your phone</legend>
             <div class="chips">
-              <label class="chip"><input type="radio" name="phone_type" value="iphone"><span>iPhone</span></label>
-              <label class="chip"><input type="radio" name="phone_type" value="android"><span>Android</span></label>
+              <label class="chip"><input type="radio" name="phone_type" value="iphone"><span data-copy="confirm.apply.phoneIphone">iPhone</span></label>
+              <label class="chip"><input type="radio" name="phone_type" value="android"><span data-copy="confirm.apply.phoneAndroid">Android</span></label>
             </div>
           </fieldset>
 
           <fieldset class="field">
-            <legend>Can you use it with real clients for at least two weeks?</legend>
+            <legend data-copy="confirm.apply.willTestLegend">Can you use it with real clients for at least two weeks?</legend>
             <div class="chips">
-              <label class="chip"><input type="radio" name="will_test" value="yes"><span>Yes</span></label>
-              <label class="chip"><input type="radio" name="will_test" value="no"><span>Not sure yet</span></label>
+              <label class="chip"><input type="radio" name="will_test" value="yes"><span data-copy="confirm.apply.willTestYes">Yes</span></label>
+              <label class="chip"><input type="radio" name="will_test" value="no"><span data-copy="confirm.apply.willTestNo">Not sure yet</span></label>
             </div>
           </fieldset>
 
           <fieldset class="field">
-            <legend>Are you OK with a short call about how it’s going?</legend>
+            <legend data-copy="confirm.apply.interviewLegend">Are you OK with a short call about how it’s going?</legend>
             <div class="chips">
-              <label class="chip"><input type="radio" name="ok_interview" value="yes"><span>Yes</span></label>
-              <label class="chip"><input type="radio" name="ok_interview" value="no"><span>I’d rather not</span></label>
+              <label class="chip"><input type="radio" name="ok_interview" value="yes"><span data-copy="confirm.apply.interviewYes">Yes</span></label>
+              <label class="chip"><input type="radio" name="ok_interview" value="no"><span data-copy="confirm.apply.interviewNo">I’d rather not</span></label>
             </div>
           </fieldset>
 
           <div class="field">
-            <label for="notes">Anything you’d like us to know? <span style="font-weight:400">(optional)</span></label>
+            <label for="notes"><span data-copy="confirm.apply.notesLabel">Anything you’d like us to know?</span> <span style="font-weight:400" data-copy="confirm.apply.optional">(optional)</span></label>
             <textarea id="notes" name="notes" maxlength="1000"></textarea>
           </div>
 
-          <button class="btn" type="submit">Send application</button>
+          <button class="btn" type="submit" data-copy="confirm.apply.submit">Send application</button>
           <p id="apply-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -116,11 +118,11 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p class="brand-small">Burrow &amp; Den</p>
-      <nav aria-label="Footer">
-        <a href="privacy.html">Privacy policy</a>
-        <a href="terms.html">Terms</a>
-        <a href="mailto:hello@burrowandden.app">hello@burrowandden.app</a>
+      <p class="brand-small" data-copy="common.brand">Burrow &amp; Den</p>
+      <nav aria-label="Footer" data-copy-aria-label="common.footer.label">
+        <a href="privacy.html" data-copy="common.footer.privacy">Privacy policy</a>
+        <a href="terms.html" data-copy="common.footer.terms">Terms</a>
+        <a href="mailto:hello@burrowandden.app" data-copy-href="common.footer.emailHref" data-copy="common.footer.email">hello@burrowandden.app</a>
       </nav>
     </div>
   </footer>

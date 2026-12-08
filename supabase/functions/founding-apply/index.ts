@@ -3,12 +3,12 @@
 //         will_test_two_weeks, ok_to_interview, notes? }
 // Needs the token from a confirmed sign-up. Creates or updates the application and
 // sets waitlist_signup.founding_applicant.
+import { COPY } from "../_shared/copy.ts";
 import {
   clientIp, db, hashKey, HttpError, json, manyOf, oneOf, optStr, rateLimit, serve, sha256Hex, TOKEN_RE,
 } from "../_shared/util.ts";
 
-const EXPIRED =
-  "This link has expired. Sign up again on the home page with the same email and we’ll send you a new one.";
+const EXPIRED = COPY.server.applyLinkExpired;
 
 serve(async (req, body) => {
   await rateLimit(await hashKey("apply:ip", clientIp(req)), 30, 3600);
@@ -23,12 +23,12 @@ serve(async (req, body) => {
     .maybeSingle();
   if (error) throw error;
   if (!row || !row.token_expires_at || new Date(row.token_expires_at) < new Date()) throw new HttpError(400, EXPIRED);
-  if (!row.confirmed_at) throw new HttpError(400, "Please confirm your email first.");
+  if (!row.confirmed_at) throw new HttpError(400, COPY.server.confirmFirst);
 
   const services = manyOf(body.services, ["walks", "drop_ins", "overnight_stays", "boarding", "other"] as const, "services");
-  if (services.length === 0) throw new HttpError(400, "Pick at least one service you offer.");
+  if (services.length === 0) throw new HttpError(400, COPY.server.needServices);
   if (typeof body.will_test_two_weeks !== "boolean" || typeof body.ok_to_interview !== "boolean") {
-    throw new HttpError(400, "Please answer the two yes/no questions.");
+    throw new HttpError(400, COPY.server.needYesNo);
   }
 
   const application = {
