@@ -46,7 +46,13 @@ body {
   color: var(--navy);
   background: var(--cream);
   -webkit-font-smoothing: antialiased;
+  /* Keep the footer at the bottom of the window on short pages. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
+body > main { flex: 1 0 auto; }
 img, svg { max-width: 100%; display: block; }
 a { color: var(--navy); text-underline-offset: 3px; }
 a:hover { color: var(--navy-deep); }
@@ -213,7 +219,7 @@ textarea { min-height: 96px; resize: vertical; }
 .fine { font-size: 14px; margin: 0; }
 
 /* Simple pages (confirm, legal, 404) */
-.page { padding: 64px 0 96px; min-height: 70vh; }
+.page { padding: 64px 0 96px; }
 .page h1 { font-size: clamp(32px, 5vw, 44px); }
 .page .card { max-width: 640px; margin-inline: auto; }
 .prose h2 { font-size: 22px; margin-top: 1.6em; }
